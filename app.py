@@ -17,6 +17,16 @@ dados = pd.read_excel(caminho_dados)
 print(dados.head())
 print(dados.columns)
 
+# renomeando colunas e ajustando 
+
+dados.rename(columns={"categoria_suja":"categoria_produto"},inplace=True)
+
+dados["status_pagamento"] = dados["status_pagamento"].str.strip().str.lower()
+
+# Visualizando os dados
+print(dados.head())
+print(dados.columns)
+
 # 3. Criando os filtros
 stm.sidebar.title("Filtros")
 
